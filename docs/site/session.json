@@ -1,0 +1,222 @@
+[
+ {
+  "title": "The agent connects",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {},
+    "clientInfo": {
+     "name": "any-agent",
+     "version": "1"
+    }
+   }
+  },
+  "reply": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "result": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+     "tools": {},
+     "resources": {}
+    },
+    "serverInfo": {
+     "name": "misr",
+     "title": "Misr: Egypt's rooftop solar",
+     "version": "0.1.0"
+    },
+    "instructions": "Read-only solar estimates for Egypt's governorates. Quote the range and the limits with any figure."
+   }
+  }
+ },
+ {
+  "title": "A question in Arabic: three kilowatts in Aswan",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "method": "tools/call",
+   "params": {
+    "name": "rooftop_estimate",
+    "arguments": {
+     "governorate": "أسوان",
+     "kwp": 3
+    }
+   }
+  },
+  "reply": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "result": {
+    "structuredContent": {
+     "governorate": "Aswan",
+     "governorate_ar": "أسوان",
+     "kwp": 3.0,
+     "tilt": 25,
+     "facing": "south",
+     "kwh_per_year": 5464,
+     "kwh_per_year_range": [
+      5342,
+      5556
+     ],
+     "kwh_by_month": {
+      "Jan": 441.3,
+      "Feb": 441.3,
+      "Mar": 491.4,
+      "Apr": 489.0,
+      "May": 482.7,
+      "Jun": 462.6,
+      "Jul": 475.8,
+      "Aug": 462.6,
+      "Sep": 448.5,
+      "Oct": 445.5,
+      "Nov": 415.5,
+      "Dec": 408.3
+     },
+     "share_of_best_setting": 1.0,
+     "heat_loss_percent": 7.9,
+     "note": "Tilt rounded to 25 degrees. The range is the lowest and highest of 2020-2024.",
+     "source": "NASA POWER hourly all-sky irradiance, 2 m air temperature and 10 m wind, 2020-2024; people from Meta and CIESIN's HRSL v1.5; boundaries from Natural Earth",
+     "limits": "An estimate for a well-installed, unshaded system at the governorate's population-weighted centre, on POWER's half-degree grid, so neighbouring governorates can share a cell. Dust, shade and wiring faults are not modelled; real rooftops usually yield less. Not a quote."
+    },
+    "isError": false
+   }
+  }
+ },
+ {
+  "title": "A misspelt name still finds its governorate",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "method": "tools/call",
+   "params": {
+    "name": "find_governorate",
+    "arguments": {
+     "query": "Alexandrya"
+    }
+   }
+  },
+  "reply": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "result": {
+    "structuredContent": {
+     "name": "Al Iskandariyah",
+     "name_ar": "الإسكندرية",
+     "iso": "EG-ALX",
+     "population": 5397967,
+     "kwh_per_kwp": 1631.6,
+     "heat_loss_percent": 5.1,
+     "ghi_kwh_m2": 2006.4,
+     "best_tilt": 25
+    },
+    "isError": false
+   }
+  }
+ },
+ {
+  "title": "A roof facing west, in Cairo",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "method": "tools/call",
+   "params": {
+    "name": "rooftop_estimate",
+    "arguments": {
+     "governorate": "Cairo",
+     "facing": "west",
+     "tilt": 15
+    }
+   }
+  },
+  "reply": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "result": {
+    "structuredContent": {
+     "governorate": "Al Qahirah",
+     "governorate_ar": "القاهرة",
+     "kwp": 1.0,
+     "tilt": 15,
+     "facing": "west",
+     "kwh_per_year": 1551,
+     "kwh_per_year_range": [
+      1506,
+      1574
+     ],
+     "kwh_by_month": {
+      "Jan": 102.4,
+      "Feb": 104.4,
+      "Mar": 131.0,
+      "Apr": 141.2,
+      "May": 151.6,
+      "Jun": 149.5,
+      "Jul": 152.5,
+      "Aug": 149.2,
+      "Sep": 137.9,
+      "Oct": 128.6,
+      "Nov": 105.2,
+      "Dec": 97.1
+     },
+     "share_of_best_setting": 0.917,
+     "heat_loss_percent": 6.0,
+     "note": "Tilt rounded to 15 degrees. The range is the lowest and highest of 2020-2024. Months follow the best setting's shape, scaled to this setting's year.",
+     "source": "NASA POWER hourly all-sky irradiance, 2 m air temperature and 10 m wind, 2020-2024; people from Meta and CIESIN's HRSL v1.5; boundaries from Natural Earth",
+     "limits": "An estimate for a well-installed, unshaded system at the governorate's population-weighted centre, on POWER's half-degree grid, so neighbouring governorates can share a cell. Dust, shade and wiring faults are not modelled; real rooftops usually yield less. Not a quote."
+    },
+    "isError": false
+   }
+  }
+ },
+ {
+  "title": "A bad argument comes back as an error the agent can read",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "method": "tools/call",
+   "params": {
+    "name": "rooftop_estimate",
+    "arguments": {
+     "governorate": "Giza",
+     "kwp": -5
+    }
+   }
+  },
+  "reply": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "result": {
+    "structuredContent": {
+     "error": "kwp must be a number from 0.1 to 1000"
+    },
+    "isError": true
+   }
+  }
+ },
+ {
+  "title": "A place that is not a governorate gets suggestions, not a guess",
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 6,
+   "method": "tools/call",
+   "params": {
+    "name": "heat_by_month",
+    "arguments": {
+     "governorate": "Atlantis"
+    }
+   }
+  },
+  "reply": {
+   "jsonrpc": "2.0",
+   "id": 6,
+   "result": {
+    "structuredContent": {
+     "error": "no governorate matches 'Atlantis'; did you mean Al Gharbiyah, Aswan, Ad Daqahliyah?"
+    },
+    "isError": true
+   }
+  }
+ }
+]
