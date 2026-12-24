@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "misr"
+version = "0.1.0"
+description = "Egypt's rooftop solar, governorate by governorate, as MCP tools an AI agent can call"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Mustafa ElSherif" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model context protocol", "solar", "photovoltaic", "egypt", "nasa power", "ai agents"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Atmospheric Science"]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pvlib>=0.11", "pandas>=2"]
+
+[project.urls]
+Homepage = "https://mustafa-elsherif.github.io/misr-mcp/"
+Source = "https://github.com/Mustafa-elsherif/misr-mcp"
+
+[project.scripts]
+misr = "misr.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/misr"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "E501"]
