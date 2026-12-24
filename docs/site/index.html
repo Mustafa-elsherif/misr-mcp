@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Misr · Egypt's sun, governorate by governorate</title>
+<meta name="description" content="How much electricity a rooftop solar system makes in each of Egypt's 27 governorates, as tools an AI agent can call over MCP.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="kicker"><span lang="ar" dir="rtl">مصر</span> Misr</p>
+    <h1>Aswan has the most sun. The New Valley makes the most power.</h1>
+    <p class="lede">Five years of hourly weather, simulated for a rooftop panel in each of Egypt's 27 governorates, where their people live. The same answers are tools an AI agent can call, in Arabic or English.</p>
+    <dl class="facts">
+      <div><dt>A kilowatt of panels, where Egyptians live</dt><dd><b id="f-national">…</b> kWh a year</dd></div>
+      <div><dt>Heat takes, across the country</dt><dd><b id="f-heat">…</b> of it</dd></div>
+    </dl>
+  </div>
+  <figure class="hero-photo">
+    <img src="photos/aten-lintel.webp" alt="A limestone lintel from Amarna, about 1345 BCE: the sun disk of the Aten with its rays spreading across the stone" width="1280" height="1280">
+    <figcaption>The Aten's rays on a lintel from Amarna, about 1345 BCE.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section aria-labelledby="m-title">
+    <h2 id="m-title">A kilowatt of panels, governorate by governorate</h2>
+    <p class="note">Each governorate is drawn in the shade of its yearly output; the dot is where its people live, where the estimate is made. Choose one on the map or in the list.</p>
+    <div class="map-wrap">
+      <figure class="map">
+        <svg id="map" role="img" aria-labelledby="map-desc"><desc id="map-desc">Map of Egypt's governorates shaded by the yearly output of one kilowatt-peak of panels.</desc></svg>
+        <figcaption class="scale" id="scale"></figcaption>
+      </figure>
+      <div class="card" id="card" aria-live="polite">
+        <label for="gov">Governorate</label>
+        <select id="gov"></select>
+        <h3 id="c-name"></h3>
+        <p class="big"><b id="c-kwh"></b> kWh a year per kWp</p>
+        <p id="c-line" class="sub"></p>
+        <svg id="c-months" viewBox="0 0 300 110" role="img" aria-labelledby="c-mdesc"><desc id="c-mdesc">Output by month.</desc></svg>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-title">
+    <h2 id="s-title">More sun is not always more power</h2>
+    <p class="note">Sunlight falling on the ground against what a panel makes of it. Hot cells make less: Aswan, the sunniest, falls below the line its sunlight would predict, and the cooler coasts of Sinai and the Red Sea rise above it.</p>
+    <figure class="chart">
+      <svg id="scatter" viewBox="0 0 640 380" role="img" aria-labelledby="sc-desc"><desc id="sc-desc">Yearly sunlight against yearly output per kilowatt-peak for 27 governorates.</desc></svg>
+    </figure>
+  </section>
+
+  <section aria-labelledby="r-title">
+    <h2 id="r-title">Your roof</h2>
+    <p class="note">The same calculation the agent's tool makes, in the page.</p>
+    <div class="controls">
+      <label>Governorate <select id="r-gov"></select></label>
+      <label>Panels, kWp <select id="r-kwp"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></label>
+      <label>Facing <select id="r-face"><option value="south">south</option><option value="south-east">south-east</option><option value="south-west">south-west</option><option value="east">east</option><option value="west">west</option></select></label>
+      <label>Tilt <select id="r-tilt"><option value="0">flat</option><option>10</option><option>15</option><option>20</option><option selected>25</option><option>30</option><option>40</option></select></label>
+    </div>
+    <p class="result" id="r-out" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="a-title">
+    <h2 id="a-title">What an agent sees</h2>
+    <p class="note">A real conversation with the server, recorded from its own code. It answers only from the bundled simulation: it opens no network connection and reads no other file.</p>
+    <ol id="session" class="session"></ol>
+    <pre class="config"><code>pip install git+https://github.com/Mustafa-elsherif/misr-mcp
+# in any MCP client's server list:
+{"mcpServers": {"misr": {"command": "misr", "args": ["serve"]}}}</code></pre>
+  </section>
+
+  <section class="method" aria-labelledby="h-title">
+    <h2 id="h-title">How it was measured</h2>
+    <p>NASA POWER's hourly sunlight, air temperature and wind for 2020 to 2024, at each governorate's population-weighted centre from Meta and CIESIN's settlement layer. A one-kilowatt system is simulated the way PVWatts models it: the sun's position, light on the tilted panel, losses in the glass, the cells' temperature, then power. Every step is checked against pvlib, the reference library.</p>
+    <p>Not modelled: dust, shade, wiring faults, ageing. Real rooftops usually make less. <a href="https://github.com/Mustafa-elsherif/misr-mcp">Code, data and the full evaluation</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Photograph: lintel displaying the Aten, Rosicrucian Egyptian Museum, by The wub, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons. Weather: NASA POWER. People: HRSL, CC BY 4.0. Boundaries: Natural Earth. Type: Rakkas, Libre Franklin and Space Mono, SIL Open Font License. Code MIT, Mustafa ElSherif.</p>
+</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
