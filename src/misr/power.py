@@ -66,7 +66,10 @@ def read(path: Path) -> Hours:
     doc = json.loads(path.read_text())
     p = doc["properties"]["parameter"]
     keys = sorted(p[PARAMETERS[0]])
-    start = np.asarray([calendar.timegm((int(k[:4]), int(k[4:6]), int(k[6:8]), int(k[8:10]), 0, 0)) for k in keys], dtype=np.float64)
+    start = np.asarray(
+        [calendar.timegm((int(k[:4]), int(k[4:6]), int(k[6:8]), int(k[8:10]), 0, 0)) for k in keys],
+        dtype=np.float64,
+    )
     cols = [np.asarray([p[name][k] for k in keys], dtype=np.float64) for name in PARAMETERS]
     ok = np.all([c != MISSING for c in cols], axis=0)
     ghi, dni, dhi, air, wind = (c[ok] for c in cols)

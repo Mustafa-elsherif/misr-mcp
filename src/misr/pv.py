@@ -32,7 +32,9 @@ class System:
     b0: float = 0.05
 
 
-def angle_of_incidence(tilt: float, azimuth: float, zenith: np.ndarray, sun_az: np.ndarray) -> np.ndarray:
+def angle_of_incidence(
+    tilt: float, azimuth: float, zenith: np.ndarray, sun_az: np.ndarray
+) -> np.ndarray:
     t, a = np.radians(tilt), np.radians(azimuth)
     z, s = np.radians(zenith), np.radians(sun_az)
     cos = np.cos(z) * np.cos(t) + np.sin(z) * np.sin(t) * np.cos(s - a)
@@ -69,7 +71,11 @@ def ac_power(sys: System, poa_eff, cell, kwp: float = 1.0):
     pac0 = pdc0 / sys.dc_ac
     pdc0_inv = pac0 / sys.inverter
     zeta = np.where(dc > 0, dc / pdc0_inv, 0.0)
-    eta = np.where(zeta > 0, sys.inverter / 0.9637 * (-0.0162 * zeta - 0.0059 / np.where(zeta > 0, zeta, 1) + 0.9858), 0.0)
+    eta = np.where(
+        zeta > 0,
+        sys.inverter / 0.9637 * (-0.0162 * zeta - 0.0059 / np.where(zeta > 0, zeta, 1) + 0.9858),
+        0.0,
+    )
     ac = np.minimum(eta * dc, pac0)
     return np.maximum(ac, 0)
 
@@ -86,7 +92,9 @@ class Hours:
     wind: np.ndarray
 
 
-def simulate(hours: Hours, lat: float, lon: float, sys: System = System(), kwp: float = 1.0) -> dict:
+def simulate(
+    hours: Hours, lat: float, lon: float, sys: System = System(), kwp: float = 1.0
+) -> dict:
     """Hourly AC energy (kWh) for the location, and the same with the cells held at 25 C."""
     zen, az = sun.position(hours.start + 1800, lat, lon)  # the middle of each hour
     beam, sky, ground, aoi = plane_of_array(sys, hours.ghi, hours.dni, hours.dhi, zen, az)

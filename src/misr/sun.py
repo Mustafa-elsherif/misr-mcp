@@ -46,5 +46,9 @@ def position(unix_seconds: np.ndarray, lat: float, lon: float) -> tuple[np.ndarr
                           -20.772 / te)),
     ) / 3600  # fmt: skip
     zen_app = zen - refr
-    az = np.degrees(np.arctan2(np.sin(hour_angle), np.cos(hour_angle) * np.sin(latr) - np.tan(decl) * np.cos(latr)))
+    az = np.degrees(
+        np.arctan2(
+            np.sin(hour_angle), np.cos(hour_angle) * np.sin(latr) - np.tan(decl) * np.cos(latr)
+        )
+    )
     return zen_app, np.mod(az + 180, 360)

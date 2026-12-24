@@ -32,7 +32,11 @@ W, S, E, N, RES = 24.6, 21.9, 37.0, 31.8, 1 / 120
 def population() -> np.ndarray:
     cols, rows = round((E - W) / RES), round((N - S) / RES)
     grid = np.zeros((rows, cols))
-    ca = {"GDAL_CURL_CA_BUNDLE": os.environ["CURL_CA_BUNDLE"]} if os.environ.get("CURL_CA_BUNDLE") else {}
+    ca = (
+        {"GDAL_CURL_CA_BUNDLE": os.environ["CURL_CA_BUNDLE"]}
+        if os.environ.get("CURL_CA_BUNDLE")
+        else {}
+    )
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="4", **ca):
         for la, lo, v in TILES:
             with rasterio.open(HRSL.format(la, lo, v)) as r:
