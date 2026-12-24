@@ -1,0 +1,17 @@
+name: An estimate looks wrong
+description: A figure you can compare with a real system or another tool
+labels: [estimates]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Governorate and system
+      description: For example "Aswan, 3 kWp, south, 25 degrees"
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: What you measured or expected, and from where
+    validations:
+      required: true
