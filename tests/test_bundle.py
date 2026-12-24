@@ -22,7 +22,9 @@ def test_each_governorate_adds_up(r):
     assert r["kwh_per_kwp_range"][0] <= r["kwh_per_kwp"] <= r["kwh_per_kwp_range"][1]
     assert abs(sum(r["monthly"]) - r["kwh_per_kwp"]) < 1.5
     assert 0 < r["heat_loss"] < 0.15
-    assert r["settings"][f"south {r['best_tilt']}"] == max(v for k, v in r["settings"].items() if k.startswith("south"))
+    assert r["settings"][f"south {r['best_tilt']}"] == max(
+        v for k, v in r["settings"].items() if k.startswith("south")
+    )
     assert len(r["settings"]) == 1 + 5 * 8  # flat, and five facings at eight tilts
     assert 21.9 < r["lat"] < 31.8 and 24.6 < r["lon"] < 37.0
 
