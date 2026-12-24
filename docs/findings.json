@@ -1,0 +1,23 @@
+{
+ "population": 101649323,
+ "kwh_per_kwp_population_weighted": 1718.3,
+ "kwh_per_kwp_lowest": 1577.1,
+ "kwh_per_kwp_highest": 1856.6,
+ "best": "Al Wadi at Jadid",
+ "sunniest": "Aswan",
+ "hottest": "Aswan",
+ "sunniest_rank_by_yield": 5,
+ "heat_loss_population_weighted": 6.2,
+ "heat_loss_highest": 7.9,
+ "heat_loss_july_highest": 10.5,
+ "people_share_above_1800": 18.5,
+ "people_share_below_1650": 18.9,
+ "loss_flat": 6.5,
+ "loss_east": 11.2,
+ "loss_west": 12.0,
+ "loss_south_east": 3.0,
+ "year_spread_median_percent": 4.2,
+ "best_tilt_all": [
+  25
+ ]
+}
