@@ -61,7 +61,7 @@ def governorate(g: dict, folder: Path) -> dict:
             "source_sha256": power.digest(path),
         }
     mean = lambda k: float(np.mean([y[k] for y in years.values()]))  # noqa: E731
-    best_tilt = int(round(np.median([y["best_tilt"] for y in years.values()])))
+    best_tilt = round(float(np.median([y["best_tilt"] for y in years.values()])))
     return {
         **{k: g[k] for k in ("name", "name_ar", "iso", "population", "lat", "lon")},
         "kwh_per_kwp": round(mean("kwh_per_kwp"), 1),

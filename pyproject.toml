@@ -37,4 +37,4 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
-ignore = ["S101", "E501"]
+ignore = ["S101", "E501", "RUF001"]  # Arabic letters in strings are meant
