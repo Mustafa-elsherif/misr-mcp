@@ -1,0 +1,35 @@
+name: rebuild
+# Fetch POWER again and rebuild the bundle. If POWER's answers are byte for byte the ones the
+# bundle records, the rebuilt bundle must match exactly; if POWER has revised its data, say so.
+on:
+  schedule:
+    - cron: "41 3 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - run: cp src/misr/data/solar.json /tmp/recorded.json && python scripts/build.py
+      - name: Compare with the recorded bundle
+        run: |
+          python - <<'PY'
+          import json
+          a, b = (json.load(open(p)) for p in ("/tmp/recorded.json", "src/misr/data/solar.json"))
+          digests = lambda d: {(g["iso"], y): v["source_sha256"] for g in d["governorates"] for y, v in g["years"].items()}
+          changed = [k for k, v in digests(a).items() if digests(b).get(k) != v]
+          if changed:
+              print(f"::warning::POWER revised {len(changed)} of {len(digests(a))} answers; the bundle needs rebuilding")
+          else:
+              assert a == b, "same inputs, different bundle"
+              print("bundle reproduced exactly")
+          PY
