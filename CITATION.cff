@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Misr, please cite it, and credit NASA POWER for the weather."
+title: "Misr: Egypt's rooftop solar, governorate by governorate, as MCP tools"
+authors:
+  - family-names: ElSherif
+    given-names: Mustafa
+version: 0.1.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/Mustafa-elsherif/misr-mcp"
