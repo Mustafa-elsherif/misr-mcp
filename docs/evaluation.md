@@ -52,12 +52,12 @@ Weighted by where people live, a rooftop kilowatt-peak in Egypt makes **1718 kWh
 
 **Years are steady.** The best and worst of five years differ by a median of 4.2% of the average, so one year's estimate is a fair guide to the next.
 
-18.5% of Egyptians live in governorates where a kilowatt-peak makes 1,800 kWh or more, and 18.9% where it makes less than 1,650, mostly along the Mediterranean and in the north-east Delta, where the air carries more haze.
+18.5% of Egyptians live in governorates where a kilowatt-peak makes 1,800 kWh or more, and 18.9% where it makes less than 1,650, along the Mediterranean and in the north-east Delta, where POWER records the least sunlight.
 
 ## Limits
 
 - POWER's grid is half a degree, about 50 km. Neighbouring Delta governorates such as Al Qalyubiyah and Al Minufiyah fall in the same cell and get the same weather.
 - Natural Earth's boundaries are simplified and partly dated: its Luxor is the city alone, so most of today's Luxor governorate is counted in Qina.
-- Dust on panels, shade, wiring faults and degradation over the years are not modelled. Real rooftops usually make less, often by 5% to 15% where panels are rarely cleaned.
+- Dust on panels, shade, wiring faults and degradation over the years are not modelled. Real rooftops usually make less, and dust alone can cost several percent where panels are rarely cleaned.
 - The estimate is for one point per governorate, not every roof in it.
 - POWER is a reanalysis built from satellites and models, not a ground station; it is not checked here against measured sunlight.

@@ -1,6 +1,6 @@
 """Fetch any missing POWER answers and rebuild src/misr/data/solar.json.
 
-    python scripts/build.py [--data data/power]
+python scripts/build.py [--data data/power]
 """
 
 from __future__ import annotations
@@ -29,11 +29,17 @@ def main() -> None:
                 time.sleep(1)
     t0 = time.time()
     bundle = build.build(govs_path, args.data)
-    (ROOT / "src/misr/data/solar.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1) + "\n")
+    (ROOT / "src/misr/data/solar.json").write_text(
+        json.dumps(bundle, ensure_ascii=False, indent=1) + "\n"
+    )
     rows = sorted(bundle["governorates"], key=lambda r: -r["kwh_per_kwp"])
     for r in rows[:3] + rows[-3:]:
-        print(f"{r['name']:<18} {r['kwh_per_kwp']:>7.1f} kWh/kWp  heat {100 * r['heat_loss']:.1f}%  tilt {r['best_tilt']}")
-    print(f"population-weighted {bundle['kwh_per_kwp_population_weighted']} kWh/kWp, {time.time() - t0:.0f} s")
+        print(
+            f"{r['name']:<18} {r['kwh_per_kwp']:>7.1f} kWh/kWp  heat {100 * r['heat_loss']:.1f}%  tilt {r['best_tilt']}"
+        )
+    print(
+        f"population-weighted {bundle['kwh_per_kwp_population_weighted']} kWh/kWp, {time.time() - t0:.0f} s"
+    )
 
 
 if __name__ == "__main__":
