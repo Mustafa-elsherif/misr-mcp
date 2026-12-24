@@ -1,0 +1,218 @@
+[
+ {
+  "name": "Ad Daqahliyah",
+  "name_ar": "الدقهلية",
+  "iso": "EG-DK",
+  "population": 6971546,
+  "lat": 31.0302,
+  "lon": 31.4867
+ },
+ {
+  "name": "Al Bahr al Ahmar",
+  "name_ar": "البحر الأحمر",
+  "iso": "EG-BA",
+  "population": 392940,
+  "lat": 26.803,
+  "lon": 33.808
+ },
+ {
+  "name": "Al Buhayrah",
+  "name_ar": "البحيرة",
+  "iso": "EG-BH",
+  "population": 6834792,
+  "lat": 30.9609,
+  "lon": 30.4198
+ },
+ {
+  "name": "Al Fayyum",
+  "name_ar": "الفيوم",
+  "iso": "EG-FYM",
+  "population": 3666160,
+  "lat": 29.341,
+  "lon": 30.7967
+ },
+ {
+  "name": "Al Gharbiyah",
+  "name_ar": "الغربية",
+  "iso": "EG-GH",
+  "population": 5354325,
+  "lat": 30.8561,
+  "lon": 31.0605
+ },
+ {
+  "name": "Al Iskandariyah",
+  "name_ar": "الإسكندرية",
+  "iso": "EG-ALX",
+  "population": 5397967,
+  "lat": 31.1811,
+  "lon": 29.9318
+ },
+ {
+  "name": "Al Isma`iliyah",
+  "name_ar": "الإسماعيلية",
+  "iso": "EG-IS",
+  "population": 1428665,
+  "lat": 30.5649,
+  "lon": 32.2132
+ },
+ {
+  "name": "Al Jizah",
+  "name_ar": "الجيزة",
+  "iso": "EG-GZ",
+  "population": 10475102,
+  "lat": 29.9695,
+  "lon": 31.1662
+ },
+ {
+  "name": "Al Minufiyah",
+  "name_ar": "المنوفية",
+  "iso": "EG-MNF",
+  "population": 4201259,
+  "lat": 30.4869,
+  "lon": 31.0043
+ },
+ {
+  "name": "Al Minya",
+  "name_ar": "المنيا",
+  "iso": "EG-MN",
+  "population": 5828902,
+  "lat": 28.1821,
+  "lon": 30.7519
+ },
+ {
+  "name": "Al Qahirah",
+  "name_ar": "القاهرة",
+  "iso": "EG-C",
+  "population": 9509353,
+  "lat": 30.0575,
+  "lon": 31.3178
+ },
+ {
+  "name": "Al Qalyubiyah",
+  "name_ar": "القليوبية",
+  "iso": "EG-KB",
+  "population": 5248336,
+  "lat": 30.2589,
+  "lon": 31.2578
+ },
+ {
+  "name": "Al Wadi at Jadid",
+  "name_ar": "الوادي الجديد",
+  "iso": "EG-WAD",
+  "population": 463650,
+  "lat": 25.4407,
+  "lon": 30.8647
+ },
+ {
+  "name": "As Suways",
+  "name_ar": "السويس",
+  "iso": "EG-SUZ",
+  "population": 639105,
+  "lat": 30.003,
+  "lon": 32.4778
+ },
+ {
+  "name": "Ash Sharqiyah",
+  "name_ar": "الشرقية",
+  "iso": "EG-SHR",
+  "population": 7192658,
+  "lat": 30.6384,
+  "lon": 31.6112
+ },
+ {
+  "name": "Aswan",
+  "name_ar": "أسوان",
+  "iso": "EG-ASN",
+  "population": 1447130,
+  "lat": 24.5114,
+  "lon": 32.9039
+ },
+ {
+  "name": "Asyut",
+  "name_ar": "أسيوط",
+  "iso": "EG-AST",
+  "population": 4923307,
+  "lat": 27.2412,
+  "lon": 31.0892
+ },
+ {
+  "name": "Bani Suwayf",
+  "name_ar": "بني سويف",
+  "iso": "EG-BNS",
+  "population": 3285677,
+  "lat": 29.0666,
+  "lon": 31.0171
+ },
+ {
+  "name": "Bur Sa`id",
+  "name_ar": "بورسعيد",
+  "iso": "EG-PTS",
+  "population": 430176,
+  "lat": 31.2491,
+  "lon": 32.3006
+ },
+ {
+  "name": "Dumyat",
+  "name_ar": "دمياط",
+  "iso": "EG-DT",
+  "population": 1484069,
+  "lat": 31.3708,
+  "lon": 31.7384
+ },
+ {
+  "name": "Janub Sina'",
+  "name_ar": "جنوب سيناء",
+  "iso": "EG-JS",
+  "population": 159417,
+  "lat": 28.3889,
+  "lon": 33.9602
+ },
+ {
+  "name": "Kafr ash Shaykh",
+  "name_ar": "كفر الشيخ",
+  "iso": "EG-KFS",
+  "population": 3808125,
+  "lat": 31.2364,
+  "lon": 30.8765
+ },
+ {
+  "name": "Luxor",
+  "name_ar": "الأقصر",
+  "iso": "EG-LX",
+  "population": 592336,
+  "lat": 25.7022,
+  "lon": 32.648
+ },
+ {
+  "name": "Matruh",
+  "name_ar": "مطروح",
+  "iso": "EG-MT",
+  "population": 605813,
+  "lat": 31.0538,
+  "lon": 27.6801
+ },
+ {
+  "name": "Qina",
+  "name_ar": "قنا",
+  "iso": "EG-KN",
+  "population": 5676771,
+  "lat": 25.8226,
+  "lon": 32.5616
+ },
+ {
+  "name": "Shamal Sina'",
+  "name_ar": "شمال سيناء",
+  "iso": "EG-SIN",
+  "population": 480485,
+  "lat": 31.0336,
+  "lon": 33.7213
+ },
+ {
+  "name": "Suhaj",
+  "name_ar": "سوهاج",
+  "iso": "EG-SHG",
+  "population": 5151257,
+  "lat": 26.5394,
+  "lon": 31.7115
+ }
+]
