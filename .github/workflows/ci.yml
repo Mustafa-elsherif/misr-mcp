@@ -45,3 +45,17 @@ jobs:
             | misr serve | tee out.jsonl
           grep -q '"governorate": "Aswan"' out.jsonl
           misr estimate Alexandria --kwp 2
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The container serves MCP on stdio with no network
+        run: |
+          docker build -t misr .
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"compare_governorates","arguments":{"sort_by":"heat_loss"}}}' \
+            | docker run -i --rm --network none --read-only misr | tee out.jsonl
+          grep -q '"name": "Aswan"' out.jsonl
