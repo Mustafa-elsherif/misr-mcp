@@ -12,9 +12,15 @@ Ask an agent "how much would three kilowatts of panels make on a roof in Aswan?"
 
 ![Aswan has the most sun. The New Valley makes the most power.](docs/images/hero.webp)
 
+## How it works
+
+![How it works. NASA weather: Hour by hour for five years, where people live. Sun on the panel: Where it stands, and how much light reaches a tilted roof. Heat: Hot cells make less power. Power: Every step held against pvlib. Five tools: Read-only, in Arabic and English.](docs/diagrams/how-it-works.webp)
+
 ## What it found
 
 A kilowatt-peak of panels where Egyptians live makes **1718 kWh a year**, from 1577 to 1857 depending on the governorate.
+
+![The sunniest place does not make the most power. kWh a year from one kilowatt of panels.](docs/diagrams/results.webp)
 
 | Most power | Sunlight, kWh/m² | kWh per kWp | Lost to heat |
 |---|---|---|---|
